@@ -91,7 +91,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       }
       const password =
         options.mode === "service"
-          ? config.password || randomBytes(32).toString("base64url")
+          ? config.password || (yield* ServiceConfig.password(randomBytes(32).toString("base64url")))
           : environmentPassword
             ? Redacted.value(environmentPassword)
             : randomBytes(32).toString("base64url")
